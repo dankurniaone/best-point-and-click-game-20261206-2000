@@ -4,9 +4,9 @@ A point and click adventure built for the make.fun bounty: help Miri relight the
 
 [Bounty page](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-7c5cff)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
-[![Prize $100](https://img.shields.io/badge/prize-%24100-gold)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
-[![Point and click game](https://img.shields.io/badge/game-point--and--click-green)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
+[![make.fun bounty](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
+[![Rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/dankurniaone/best-point-and-click-game-20261206-2000/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
+[![Reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/dankurniaone/best-point-and-click-game-20261206-2000/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
 
 ## The game
 
