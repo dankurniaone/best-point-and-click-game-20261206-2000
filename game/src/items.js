@@ -42,7 +42,12 @@ export const ITEMS = {
     name: 'Spare wick',
     blurb: 'A fresh cotton wick, still in its paper sleeve.',
   },
+  prism: {
+    id: 'prism',
+    name: 'Spare prism',
+    blurb: 'A glass prism, cut to throw the lamp’s beam twice as far.',
+  },
 };
 
 /** The order items show in the inventory strip. */
-export const INVENTORY_ORDER = ['hook', 'key', 'canEmpty', 'canFull', 'rag', 'ragOiled', 'matches', 'wick'];
+export const INVENTORY_ORDER = ['hook', 'key', 'canEmpty', 'canFull', 'rag', 'ragOiled', 'matches', 'wick', 'prism'];

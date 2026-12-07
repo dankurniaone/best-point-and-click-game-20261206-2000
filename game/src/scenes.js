@@ -1,4 +1,4 @@
-// The four scenes of Brinewick: what each place looks like and what can be touched.
+// The five scenes of Brinewick: what each place looks like and what can be touched.
 // One job: scene data and background painting. Actions live in state.js.
 
 import { GROUND_Y, PALETTE, seededRandom } from './config.js';
@@ -353,13 +353,154 @@ export const SCENES = {
       ctx.fillStyle = '#5a3d28';
       ctx.fillRect(0, GROUND_Y, 1280, 152);
       brushDabs(ctx, rng, 50, 0, GROUND_Y, 1280, 800, ['#4a3220', '#6b4a2e'], 8, 24, 0.5);
+      ctx.fillStyle = '#3a2f28';
+      ctx.fillRect(300, 556, 120, 92);
+      ctx.strokeStyle = PALETTE.brass;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(306, 562, 108, 80);
+      ctx.fillStyle = '#5a3d28';
+      ctx.fillRect(316, 570, 88, 10);
+      ctx.fillRect(316, 590, 88, 10);
+      ctx.fillRect(316, 610, 88, 10);
+      ctx.strokeStyle = PALETTE.brass;
+      ctx.beginPath();
+      ctx.arc(360, 622, 9, 0, Math.PI * 2);
+      ctx.stroke();
     },
     hotspots: [
       { id: 'door', x: 586, y: 460, w: 108, h: 190, label: 'Lighthouse door', verb: 'Open', walkTo: 640, action: 'useDoor' },
       { id: 'notice', x: 140, y: 410, w: 150, h: 130, label: 'Notice board', verb: 'Read', walkTo: 260, action: 'examineNotice' },
       { id: 'tackle', x: 980, y: 530, w: 120, h: 120, label: 'Tackle box', verb: 'Open', walkTo: 1010, action: 'openTackle' },
+      { id: 'cellarDoor', x: 300, y: 556, w: 120, h: 92, label: 'Cellar door', verb: 'Climb down', walkTo: 360, action: 'goCellar' },
       { id: 'stairs', x: 820, y: 480, w: 90, h: 170, label: 'Stone steps', verb: 'Climb', walkTo: 860, action: 'goWorkshop' },
       { id: 'harborPath', x: 0, y: 480, w: 110, h: 170, label: 'Back to harbor', verb: 'Walk to', walkTo: 90, action: 'goHarbor' },
+    ],
+  },
+  cellar: {
+    id: 'cellar',
+    name: 'The Cellar',
+    walkMinX: 120,
+    walkMaxX: 1160,
+    paint(ctx, t, flags) {
+      const rng = seededRandom(505);
+      const grad = ctx.createLinearGradient(0, 0, 0, 650);
+      grad.addColorStop(0, '#241f2e');
+      grad.addColorStop(1, '#3a2f28');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1280, 650);
+      ctx.fillStyle = '#1c1826';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, 200);
+      ctx.quadraticCurveTo(640, 320, 1280, 200);
+      ctx.lineTo(1280, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.25)';
+      for (let i = 0; i < 5; i += 1) ctx.fillRect(140 + i * 220, 0, 6, 300);
+      const moon = ctx.createRadialGradient(1080, 200, 6, 1080, 200, 130);
+      moon.addColorStop(0, 'rgba(255, 233, 176, 0.85)');
+      moon.addColorStop(1, 'rgba(255, 233, 176, 0)');
+      ctx.fillStyle = moon;
+      ctx.fillRect(950, 70, 260, 260);
+      ctx.fillStyle = PALETTE.brassDark;
+      ctx.beginPath();
+      ctx.arc(1080, 200, 78, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#d8e4f0';
+      ctx.beginPath();
+      ctx.arc(1080, 200, 64, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#b8c8dc';
+      ctx.beginPath();
+      ctx.arc(1060, 185, 12, 0, Math.PI * 2);
+      ctx.arc(1100, 215, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(43, 33, 24, 0.8)';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(1080, 136);
+      ctx.lineTo(1080, 264);
+      ctx.moveTo(1016, 200);
+      ctx.lineTo(1144, 200);
+      ctx.stroke();
+      const flicker = 0.75 + 0.25 * Math.sin(t * 2.2);
+      const lampGlow = ctx.createRadialGradient(465, 260, 6, 465, 260, 150);
+      lampGlow.addColorStop(0, `rgba(255, 217, 138, ${0.5 * flicker})`);
+      lampGlow.addColorStop(1, 'rgba(255, 217, 138, 0)');
+      ctx.fillStyle = lampGlow;
+      ctx.fillRect(315, 110, 300, 300);
+      ctx.strokeStyle = '#2e2a3a';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(465, 200);
+      ctx.lineTo(465, 240);
+      ctx.stroke();
+      ctx.fillStyle = PALETTE.brass;
+      ctx.fillRect(448, 240, 34, 44);
+      ctx.fillStyle = `rgba(255, 233, 176, ${flicker})`;
+      ctx.fillRect(454, 248, 22, 28);
+      ctx.fillStyle = '#2e2a3a';
+      ctx.fillRect(444, 284, 42, 6);
+      ctx.fillStyle = '#5a3d28';
+      ctx.fillRect(120, 500, 90, 150);
+      ctx.fillStyle = '#7a5430';
+      ctx.fillRect(120, 500, 90, 12);
+      ctx.fillStyle = '#4a3220';
+      ctx.fillRect(220, 540, 80, 110);
+      ctx.fillStyle = '#6b4a2e';
+      ctx.fillRect(220, 540, 80, 10);
+      ctx.fillStyle = '#8a6238';
+      ctx.beginPath();
+      ctx.ellipse(170, 480, 46, 16, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#5a3d28';
+      ctx.beginPath();
+      ctx.ellipse(255, 525, 38, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#2b2118';
+      ctx.fillRect(700, 480, 220, 150);
+      ctx.strokeStyle = PALETTE.brass;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(706, 486, 208, 138);
+      ctx.fillStyle = '#3a2f28';
+      ctx.fillRect(706, 486, 208, 12);
+      ctx.fillStyle = PALETTE.brass;
+      ctx.fillRect(790, 540, 40, 14);
+      ctx.beginPath();
+      ctx.arc(810, 528, 8, 0, Math.PI * 2);
+      ctx.fill();
+      if (flags.prismFound) {
+        ctx.fillStyle = 'rgba(244, 232, 200, 0.9)';
+        ctx.beginPath();
+        ctx.moveTo(760, 560);
+        ctx.lineTo(790, 530);
+        ctx.lineTo(820, 560);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(255, 233, 176, 0.10)';
+      ctx.beginPath();
+      ctx.ellipse(640, 640, 320, 22, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(244, 232, 200, 0.18)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 3; i += 1) {
+        ctx.beginPath();
+        ctx.moveTo(960 + i * 40, 300);
+        ctx.quadraticCurveTo(980 + i * 40, 360, 960 + i * 40, 420);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#4a3220';
+      ctx.fillRect(0, GROUND_Y, 1280, 152);
+      brushDabs(ctx, rng, 50, 0, GROUND_Y, 1280, 800, ['#3a2f28', '#5a3d28'], 8, 24, 0.5);
+    },
+    hotspots: [
+      { id: 'seaChest', x: 700, y: 480, w: 220, h: 150, label: 'Sea-chest', verb: 'Pry open', walkTo: 780, action: 'useChest' },
+      { id: 'barrels', x: 120, y: 470, w: 190, h: 180, label: 'Barrels', verb: 'Look at', walkTo: 220, action: 'examineBarrels' },
+      { id: 'cellarLantern', x: 420, y: 200, w: 90, h: 130, label: 'Hanging lantern', verb: 'Look at', walkTo: 470, action: 'examineCellarLantern' },
+      { id: 'cellarWindow', x: 1000, y: 120, w: 160, h: 160, label: 'Round window', verb: 'Look out', walkTo: 1060, action: 'examineCellarWindow' },
+      { id: 'stairsUp', x: 0, y: 400, w: 120, h: 250, label: 'Up to the door', verb: 'Walk to', walkTo: 110, action: 'goBase' },
     ],
   },
   workshop: {
@@ -572,11 +713,41 @@ export const SCENES = {
         ctx.lineTo(680, 370);
         ctx.closePath();
         ctx.fill();
+        if (flags.prismInstalled) {
+          const beam2 = ctx.createLinearGradient(680, 345, 1280, 345);
+          beam2.addColorStop(0, 'rgba(255, 246, 216, 0.55)');
+          beam2.addColorStop(1, 'rgba(255, 246, 216, 0)');
+          ctx.fillStyle = beam2;
+          ctx.beginPath();
+          ctx.moveTo(680, 330);
+          ctx.lineTo(1280, 180);
+          ctx.lineTo(1280, 500);
+          ctx.lineTo(680, 360);
+          ctx.closePath();
+          ctx.fill();
+        }
         const glow = ctx.createRadialGradient(640, 345, 10, 640, 345, 320);
         glow.addColorStop(0, 'rgba(255, 217, 138, 0.5)');
         glow.addColorStop(1, 'rgba(255, 217, 138, 0)');
         ctx.fillStyle = glow;
         ctx.fillRect(320, 25, 640, 640);
+      }
+      if (flags.prismInstalled) {
+        ctx.fillStyle = 'rgba(216, 228, 240, 0.95)';
+        ctx.beginPath();
+        ctx.moveTo(640, 296);
+        ctx.lineTo(656, 322);
+        ctx.lineTo(624, 322);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#8fa8c8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(640, 296);
+        ctx.lineTo(656, 322);
+        ctx.lineTo(624, 322);
+        ctx.closePath();
+        ctx.stroke();
       }
       ctx.fillStyle = PALETTE.brass;
       ctx.beginPath();

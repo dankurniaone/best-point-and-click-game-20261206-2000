@@ -10,11 +10,18 @@ export function tamLines(flags) {
       { who: 'Miri', text: 'She was the keeper before me. I just kept the light.' },
     ];
   }
+  if (flags.prismFound && !flags.lampLit) {
+    return [
+      { who: 'Old Tam', text: 'You found Gran’s prism, down in the cellar? She always said the beam could reach the far rocks with that glass in place.' },
+      { who: 'Old Tam', text: 'Fit it in the lamp housing before you strike the match, mind. A brighter beam for a darker night.' },
+      { who: 'Miri', text: 'Gran thought of everything. The fleet will see us from the far rocks tonight.' },
+    ];
+  }
   if (flags.keyGiven) {
     return [
       { who: 'Old Tam', text: 'Door’s yours now, Miri. Mind the drawer in the workshop.' },
-      { who: 'Old Tam', text: 'It sticks something awful. A hook would pry it open, mind.' },
-      { who: 'Miri', text: 'A hook. Funny, I happen to know where one is.' },
+      { who: 'Old Tam', text: 'It sticks something awful. A hook would pry it open, mind — or that brass key of yours, if you’re careful.' },
+      { who: 'Miri', text: 'A key that opens doors and drawers. Tam’s key earns its keep.' },
     ];
   }
   if (flags.hookFound) {
@@ -71,7 +78,7 @@ export const LINES = {
   lensClean: [{ who: 'Miri', text: 'Clean as a window on a still morning. The light will fly through it now.' }],
   drawerStuck: [
     { who: 'Miri', text: 'The drawer is swollen shut with damp. My fingers can’t budge it.' },
-    { who: 'Miri', text: 'Something thin and strong would pry it. A hook, maybe.' },
+    { who: 'Miri', text: 'Something thin and strong would pry it. A hook, maybe — or the brass key.' },
   ],
   drawerOpen: [
     { who: 'Miri', text: 'There. A spare wick, still in its paper sleeve. Gran always kept one ready.' },
@@ -92,6 +99,28 @@ export const LINES = {
     { who: 'Miri', text: 'There. The flame catches, and the whole room turns to gold.' },
     { who: 'Miri', text: 'The great lamp of Brinewick burns again. The fleet can come home.' },
   ],
+  lampLitPrism: [
+    { who: 'Miri', text: 'There. The flame catches the prism, and the beam doubles — it will reach the far rocks tonight.' },
+    { who: 'Miri', text: 'Gran’s light, brighter than ever. The fleet can come home.' },
+  ],
+  chestLocked: [
+    { who: 'Miri', text: 'Gran’s sea-chest, locked fast. The lid is swollen shut with damp.' },
+    { who: 'Miri', text: 'Something thin and strong would pry it. The brass key is thin enough.' },
+  ],
+  chestOpen: [
+    { who: 'Miri', text: 'The brass key slips under the lid and it pops open like a mussel.' },
+    { who: 'Miri', text: 'Wrapped in oilcloth: Gran’s spare prism, cut to throw the beam twice as far.' },
+  ],
+  chestEmpty: [{ who: 'Miri', text: 'Just oilcloth and sawdust now. The prism is already in my pack.' }],
+  barrels: [
+    { who: 'Miri', text: 'Barrels of lamp oil and salt pork. Gran kept the spare prism down here, out of the damp.' },
+    { who: 'Miri', text: 'The sea-chest is the only thing locked. Whatever she kept safe is in there.' },
+  ],
+  cellarLantern: [{ who: 'Miri', text: 'A hanging lantern, still burning low. Someone keeps this cellar lit. Gran, I suppose. Always Gran.' }],
+  cellarWindow: [{ who: 'Miri', text: 'The moon over the water, and far away, a line of tiny lights. The fleet is out there, waiting for us.' }],
+  prismIn: [
+    { who: 'Miri', text: 'The prism clicks into the housing, right behind the lens. The flame will have somewhere bright to go.' },
+  ],
   crank: [
     { who: 'Miri', text: 'The crank turns the lens, so the beam sweeps the sea instead of staring at one wave.' },
     { who: 'Miri', text: 'Gran oiled it every spring. It still turns smooth as butter.' },
@@ -111,6 +140,7 @@ export function objectiveFor(flags) {
   if (flags.lampLit) return 'The lamp burns. The fleet is coming home.';
   if (flags.wickInstalled) return 'Light the lamp with a match.';
   if (flags.lensClean && flags.drawerOpen) return 'Fit the spare wick, then light the lamp.';
+  if (flags.doorUnlocked && !flags.prismFound) return 'The cellar hides something bright. Then clean the lens and find a wick.';
   if (flags.doorUnlocked) return 'Clean the lens, find a spare wick, light the lamp.';
   if (flags.keyGiven) return 'Unlock the lighthouse door and climb to the workshop.';
   if (flags.hookFound) return 'Give Tam his lucky hook and take the brass key.';

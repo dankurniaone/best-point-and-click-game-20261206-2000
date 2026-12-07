@@ -17,6 +17,8 @@ export function createGame() {
       lensClean: false,
       wickInstalled: false,
       lampLit: false,
+      prismFound: false,
+      prismInstalled: false,
     },
     inventory: ['canEmpty', 'rag'],
     selected: null,
@@ -123,6 +125,26 @@ export function runAction(state, action, item) {
     case 'goBase':
       changeScene(state, 'base', 100);
       return;
+    case 'goCellar':
+      changeScene(state, 'cellar', 120);
+      return;
+    case 'useChest':
+      if (f.prismFound) say(state, LINES.chestEmpty);
+      else if (item === 'hook' || item === 'key') {
+        f.prismFound = true;
+        addItem(state, 'prism');
+        say(state, LINES.chestOpen);
+      } else say(state, LINES.chestLocked);
+      return;
+    case 'examineBarrels':
+      say(state, LINES.barrels);
+      return;
+    case 'examineCellarLantern':
+      say(state, LINES.cellarLantern);
+      return;
+    case 'examineCellarWindow':
+      say(state, LINES.cellarWindow);
+      return;
     case 'goHarbor':
       changeScene(state, 'harbor', 1100);
       return;
@@ -158,7 +180,7 @@ export function runAction(state, action, item) {
       return;
     case 'useDrawer':
       if (f.drawerOpen) say(state, LINES.drawerOpen);
-      else if (item === 'hook') {
+      else if (item === 'hook' || item === 'key') {
         f.drawerOpen = true;
         addItem(state, 'wick');
         say(state, LINES.drawerOpen);
@@ -174,7 +196,14 @@ export function runAction(state, action, item) {
       changeScene(state, 'lamp', 120);
       return;
     case 'useLamp':
-      if (item === 'wick' && !f.wickInstalled) {
+      if (item === 'prism') {
+        if (!f.wickInstalled) say(state, LINES.needWickFirst);
+        else if (!f.prismInstalled) {
+          f.prismInstalled = true;
+          removeItem(state, 'prism');
+          say(state, LINES.prismIn);
+        } else say(state, LINES.prismIn);
+      } else if (item === 'wick' && !f.wickInstalled) {
         f.wickInstalled = true;
         removeItem(state, 'wick');
         say(state, LINES.lampWickIn);
@@ -185,7 +214,7 @@ export function runAction(state, action, item) {
           f.lampLit = true;
           state.won = true;
           state.wonAt = Date.now();
-          say(state, LINES.lampLit);
+          say(state, f.prismInstalled ? LINES.lampLitPrism : LINES.lampLit);
         }
       } else if (item === 'canFull') {
         say(state, [{ who: 'Miri', text: 'The lamp housing takes a wick, not a pour. The oil went in at the base, long ago.' }]);

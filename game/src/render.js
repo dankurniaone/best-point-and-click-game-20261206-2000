@@ -122,6 +122,27 @@ export function drawItemIcon(ctx, id, x, y, size) {
     ctx.stroke();
     ctx.fillStyle = '#d8c69a';
     ctx.fillRect(20, 14, 24, 10);
+  } else if (id === 'prism') {
+    ctx.fillStyle = 'rgba(216, 228, 240, 0.95)';
+    ctx.beginPath();
+    ctx.moveTo(32, 10);
+    ctx.lineTo(54, 50);
+    ctx.lineTo(10, 50);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#8fa8c8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(32, 10);
+    ctx.lineTo(54, 50);
+    ctx.lineTo(10, 50);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255, 233, 176, 0.9)';
+    ctx.beginPath();
+    ctx.moveTo(32, 22);
+    ctx.lineTo(44, 44);
+    ctx.stroke();
   }
   ctx.restore();
 }
@@ -324,7 +345,8 @@ function drawWin(ctx, state) {
   const minutes = Math.max(1, Math.round((state.wonAt - state.startedAt) / 60000));
   ctx.font = '600 18px Georgia, serif';
   ctx.fillStyle = '#ffe9b0';
-  ctx.fillText(`Finished in about ${minutes} minute${minutes === 1 ? '' : 's'} · ${state.moves} moves · 4 scenes · 8 objects`, VIEW_W / 2, 380);
+  const prismNote = state.flags.prismInstalled ? ' · the prism doubled the beam' : '';
+  ctx.fillText(`Finished in about ${minutes} minute${minutes === 1 ? '' : 's'} · ${state.moves} moves · 5 scenes · 9 objects${prismNote}`, VIEW_W / 2, 380);
   ctx.fillStyle = PALETTE.brass;
   roundRect(ctx, VIEW_W / 2 - 110, 430, 220, 52, 12);
   ctx.fill();
@@ -346,7 +368,7 @@ function drawHelp(ctx) {
     'Click an item in your pack, then click a thing to use it on.',
     'Click two pack items, one after the other, to combine them.',
     'Talk to Old Tam. He remembers what you do for him.',
-    'Keys 1 to 8 pick pack items. Tab steps through hotspots. Esc closes this box.',
+    'Keys 1 to 9 pick pack items. Tab steps through hotspots. Esc closes this box.',
   ];
   lines.forEach((line, i) => ctx.fillText(line, VIEW_W / 2, 250 + i * 40));
 }
@@ -361,7 +383,7 @@ function drawTitle(ctx, state) {
   ctx.fillText('of Brinewick', VIEW_W / 2, 318);
   ctx.fillStyle = PALETTE.brass;
   ctx.font = '20px Georgia, serif';
-  ctx.fillText('A point and click tale in four scenes', VIEW_W / 2, 368);
+  ctx.fillText('A point and click tale in five scenes', VIEW_W / 2, 368);
   ctx.fillStyle = PALETTE.brass;
   roundRect(ctx, VIEW_W / 2 - 130, 420, 260, 56, 12);
   ctx.fill();
@@ -371,6 +393,33 @@ function drawTitle(ctx, state) {
   ctx.fillStyle = 'rgba(244, 232, 200, 0.8)';
   ctx.font = '15px Georgia, serif';
   ctx.fillText('Click anywhere to start · H for help', VIEW_W / 2, 520);
+}
+
+const SHOT_CAPTIONS = {
+  harbor: 'SCENE 1 · BRINEWICK HARBOR — find Tam’s lucky hook',
+  base: 'THE LIGHTHOUSE BASE — the brass key opens the door',
+  cellar: 'SCENE 2 · THE CELLAR — pry the sea-chest with the brass key',
+  workshop: 'SCENE 3 · THE WORKSHOP — clean the great lens',
+  lamp: 'SCENE 4 · THE LAMP ROOM — fit the wick, strike the match',
+};
+
+/** A caption tag drawn by the game itself in shot mode, so each screenshot says what it shows. */
+function drawShotCaption(ctx, state) {
+  const text = SHOT_CAPTIONS[state.scene];
+  if (!text) return;
+  ctx.font = '700 14px Georgia, serif';
+  const w = ctx.measureText(text).width + 28;
+  ctx.fillStyle = 'rgba(28, 26, 34, 0.88)';
+  roundRect(ctx, 16, 14, w, 30, 15);
+  ctx.fill();
+  ctx.strokeStyle = PALETTE.brass;
+  ctx.lineWidth = 1.5;
+  roundRect(ctx, 16, 14, w, 30, 15);
+  ctx.stroke();
+  ctx.fillStyle = '#ffe9b0';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, 30, 30);
 }
 
 /** Draw one frame of the game. `t` is seconds since load. */
@@ -383,6 +432,7 @@ export function render(ctx, state, t) {
   drawMiri(ctx, miri.x, GROUND_Y + 4 + bob, 1.5, miri.facing);
   if (!state.won) drawHotspotMarkers(ctx, state, t);
   if (!state.won) drawObjective(ctx, state);
+  if (state.shotMode && !state.won) drawShotCaption(ctx, state);
   if (state.screen === 'title') {
     drawTitle(ctx, state);
     return;

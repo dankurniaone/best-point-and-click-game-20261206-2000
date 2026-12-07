@@ -73,7 +73,7 @@ export function attachInput(canvas, state) {
       return;
     }
     const digit = parseInt(event.key, 10);
-    if (digit >= 1 && digit <= 8) {
+    if (digit >= 1 && digit <= 9) {
       const id = state.inventory[digit - 1];
       if (id) state.selected = state.selected === id ? null : id;
     }
